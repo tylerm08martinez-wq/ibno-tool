@@ -556,6 +556,34 @@
       "order": 23
     },
     {
+      "id": "pr-1073",
+      "pr": 1073,
+      "issue": 1072,
+      "tool": "ibno-coder",
+      "title": "An admin's 503 moves on your screen, and takes the stop with it",
+      "summary": "When an admin presses the 503 button the package leaves your Needs Manual Review and lands in your 503s tab, named for whoever pressed it. The press now files every package at that same address, not just the one they pressed.",
+      "watchFor": [
+        "Only the 503 BUTTON does this. A 503 typed into the Goes To box still waits in your list until somebody marks it done.",
+        "Their row is read-only: it carries their name instead of a Clear 503. File it yourself and your own Clear 503 comes back.",
+        "A package YOU parked stays in Parked even if they mark it done. Unpark it and it drops into the 503s tab on the next pull.",
+        "Clear 503 on the package that was PRESSED brings the whole stop back. Clear on one of the others brings back only that one."
+      ],
+      "howToSee": [
+        "Load today's report on both devices",
+        "On the admin device press 503 on a package at a stop that has two packages",
+        "On your device wait for the next desk pull",
+        "Both packages are gone from Needs Manual Review and are in Set aside > 503s, with their name on them",
+        "Have them type 503 into a different row instead: that one stays in your list"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null,
+      "order": 24,
+      "alsoCloses": [
+        1075
+      ]
+    },
+    {
       "id": "pr-1089",
       "pr": 1089,
       "issue": 1088,
@@ -578,6 +606,1040 @@
       "commit": null,
       "shippedAt": null,
       "order": 25
+    },
+    {
+      "id": "pr-1101",
+      "pr": 1101,
+      "issue": 1091,
+      "tool": "writeups",
+      "title": "New Writeups page drafts a Late Notice of Deficiency",
+      "summary": "A new Writeups page builds the Workday text for a Late. Pick the admin, type each Late from MyTime, tick the ones the writeup covers, and copy the Discipline Details and Next Steps boxes into Workday.",
+      "watchFor": [
+        "Only Lates and the Notice of Deficiency so far. History, Final Notice, call-offs and the other kinds come in the next tickets.",
+        "Everything stays in this browser. Nothing is sent anywhere.",
+        "It has no Command Center tile yet. That comes with the deploy ticket."
+      ],
+      "howToSee": [
+        "Open the Writeups page from the repo and add an admin",
+        "Add a Late with its date, scheduled start and clock-in",
+        "Tick it and read the two boxes on the right",
+        "Click Copy on a box and paste it somewhere"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1102",
+      "pr": 1102,
+      "issue": 1093,
+      "tool": "writeups",
+      "title": "Writeups drafts Call-offs and NCNS, shows the 30-day pattern, and adds a habitual toggle",
+      "summary": "The Writeups page now drafts Call-offs and no call no shows as well as Lates, and shows the last 30 days as counts against the house standard. A Document as habitual toggle switches the wording, and a note beside it says when the ticked incidents meet the standard.",
+      "watchFor": [
+        "A Call-off ticked as Protected Sick Time is never put in the draft and never counted. The page says so under the toggle.",
+        "The habitual toggle starts off and goes back off whenever you tick or untick an incident. The note beside it never turns it on.",
+        "Only one Late, Call-off or NCNS is allowed per admin per day. Adding a second of any kind is refused."
+      ],
+      "howToSee": [
+        "Open the Writeups page and pick an admin",
+        "Add a Call-off with Protected Sick Time ticked, then tick it in the list and see the draft stay empty",
+        "Add three Lates in the last 30 days, tick them, and read the note beside Document as habitual",
+        "Turn the toggle on and read \"habitual tardiness\" in Discipline Details"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1103",
+      "pr": 1103,
+      "issue": 1092,
+      "tool": "writeups",
+      "title": "Writeups keeps each admin's writeup history and suggests Notice or Final Notice",
+      "summary": "The Writeups page now keeps a history of each admin's writeups on this device and suggests the next document from it, with a one-line reason. Drafts list prior discipline from the last 12 months, Related Disciplinary Actions shows the most recent writeup, and Final Notice can be drafted.",
+      "watchFor": [
+        "A writeup goes into history only when you press Save to history. Copying a box never saves it.",
+        "With a Final Notice in the last 12 months the page names termination as the next step under policy and picks no document type. You can still pick one.",
+        "Documented Discussions are listed as prior discipline but are not counted as Notices. A writeup exactly 12 months old no longer counts, so check that edge against Workday.",
+        "Save to history is refused when the ticked incidents are already in a saved writeup, under any type. To change the type, delete the saved writeup, then save again."
+      ],
+      "howToSee": [
+        "Open the Writeups page and pick an admin with no saved writeups, and read the empty history message",
+        "Add a past Notice of Deficiency from Workday and see the suggestion change to the 2nd notice",
+        "Tick a Late, press Save to history, and see the suggestion move to Final Notice",
+        "Read the Prior discipline sentence at the end of Discipline Details"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1104",
+      "pr": 1104,
+      "issue": 1096,
+      "tool": "writeups",
+      "title": "Writeups boxes can be edited by hand, and the page checks the citation and the dates",
+      "summary": "You can now type in the draft boxes, and an edited box keeps your text until you press Reset on it. The check line warns about HMR-057, a date that is not a ticked incident, or Next Steps that do not fit the type, and Replace swaps in POLICY-010 while keeping every date and fact.",
+      "watchFor": [
+        "An edited box no longer follows the ticked incidents. Press Reset on that box to rebuild it.",
+        "Hand edits are not saved. A reload, switching admin or Save to history throws them away.",
+        "In a Prior discipline sentence only the past writeup's own issued date is skipped. Every other date must be a ticked incident, and every ticked incident's date must be in the text.",
+        "The warnings never stop Copy or Save to history. Read them before you paste."
+      ],
+      "howToSee": [
+        "Open the Writeups page, tick a Late, and type in Discipline Details",
+        "Tick another Late and see your text stay, then press Reset",
+        "Paste a sentence citing hmr-057 and press Replace with the POLICY-010 sentence",
+        "Change a date in the box and read the amber date warning"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1105",
+      "pr": 1105,
+      "issue": 1094,
+      "tool": "writeups",
+      "title": "Writeups drafts a Documented Discussion, including a pattern of sick early departures",
+      "summary": "Documented Discussion is now a document type, with its four Workday boxes and no Rating, for a Late, a Call-off, an NCNS or two or more sick early departures. A sick one states only the dates, times and time missed, and medical words in any writeup warn in amber.",
+      "watchFor": [
+        "A sick early departure is never counted toward a pattern and never goes into a Notice or Final Notice. Ticked under a Notice it is left out with a message.",
+        "Sick early departures draft only into a Documented Discussion, two or more and nothing else ticked. A saved one is never prior discipline on another writeup.",
+        "Words like doctor, ER or appointment warn on any writeup. Words like because or family warn only when sick time is ticked. Appointment packages never warn.",
+        "Previous Counseling Given lists writeups from the last 12 months. With none it stays empty."
+      ],
+      "howToSee": [
+        "Open the Writeups page, tick a Late, and pick Documented Discussion",
+        "Add two sick early departures with a scheduled end and a clock-out, then tick both",
+        "Pick Documented Discussion and read the facts-only text",
+        "Type doctor's note into a box and read the amber warning"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1107",
+      "pr": 1107,
+      "issue": 1095,
+      "tool": "writeups",
+      "title": "Writeups drafts a performance writeup from an instruction and the misses",
+      "summary": "The Writeups page has a Performance kind. Add the Instruction and a Miss for each time it was not done, tick them, and the page drafts a Notice, Final Notice or Documented Discussion with Reason Performance, still citing POLICY-010.",
+      "watchFor": [
+        "Performance entries draft only on their own, with one Instruction and at least one Miss. Ticked beside a Late, Call-off or NCNS they are left out, and the page says so.",
+        "Type each Miss as the sentence it should read, such as Sam did not scan the packages. The page adds On and the date.",
+        "The draft never says insubordination. If the word is typed into an entry or a box, an amber warning names the box.",
+        "Next Steps says the admin is expected to do the instruction. Add every shift by hand if it is a standing one. Whether to cite POLICY-031 instead is still open with HR."
+      ],
+      "howToSee": [
+        "Open the Writeups page, pick an admin, and choose Performance in the incident kind",
+        "Add an Instruction, then two Misses on later dates",
+        "Tick all three and read Discipline Details and Next Steps",
+        "Pick Documented Discussion and see the Rating row go away"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1108",
+      "pr": 1108,
+      "issue": 1097,
+      "tool": "writeups",
+      "title": "Writeups can export and import its history as a backup file",
+      "summary": "The Writeups page has a Backup panel. Export history saves every admin, incident and writeup to one dated file, and Import history loads one back, and the page nudges an export after each saved writeup.",
+      "watchFor": [
+        "Import replaces everything on this device. Nothing is merged, so anything not in the file is gone. The page shows what the file holds and waits for you to confirm.",
+        "A file that is damaged, from another tool, from a newer version, or holds a writeup dated in the future is refused. Nothing on the device changes.",
+        "Export warns you if the file it saved would be refused on import, such as a Late and a Call-off on one day. Fix the record and export again.",
+        "The file holds real names and incidents. Keep it off shared drives and out of the repo."
+      ],
+      "howToSee": [
+        "Open the Writeups page, add an admin, and add a past writeup under Writeup history",
+        "Read the amber note that history changed since your last export, then press Export history",
+        "See the note clear and Last exported show today, and find the dated backup file in Downloads",
+        "Press Import history, choose that file, and read the counts and export date before confirming"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1109",
+      "pr": 1109,
+      "issue": 1098,
+      "tool": "writeups",
+      "title": "Writeups has a tile on the Command Center and ships in the hosted build",
+      "summary": "The Command Center has a Writeups tile that opens the Writeups page. The hosted build now carries the page, without the admin roster, so on the hosted page you add your admins by hand once.",
+      "watchFor": [
+        "The hosted page starts with no admins. Add them once and they stay in this browser.",
+        "The page has no names baked in on the hosted build. Your admins, incidents and history never leave your browser.",
+        "The hosted build only changes when it is deployed. Merging alone does not put the tile on the hosted site."
+      ],
+      "howToSee": [
+        "Open the Command Center and find the Writeups tile next to NVS Builder",
+        "Click it and the Writeups page opens",
+        "On the hosted site, the admin list starts empty with a message to add one"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1110",
+      "pr": 1110,
+      "issue": 1106,
+      "tool": "writeups",
+      "title": "Writeups warns on more everyday medical spellings",
+      "summary": "The medical-words warning now also catches spellings like ob-gyn, ER visit, psychiatrist, chiropractor, ultrasound, diabetes, asthma, blood pressure, sore throat, quarantine, PCP and Rx.",
+      "watchFor": [
+        "Cramps, contractions and specialist warn only when sick time is ticked, so an ordinary Late or NCNS writeup stays quiet.",
+        "PCP and Rx warn only in capitals."
+      ],
+      "howToSee": [
+        "Open the Writeups page and tick a Late",
+        "Type ob-gyn into Discipline Details and read the amber warning"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1113",
+      "pr": 1113,
+      "issue": 1112,
+      "tool": "writeups",
+      "title": "Writeups adds the admin's work schedule to absence writeups",
+      "summary": "Each admin on the Writeups page can have scheduled days, checked once on the admin panel. Call-off, NCNS and sick pattern drafts then say \"Sam's work schedule is Sun-Thu.\" right after the incident facts, and an amber warning appears when a checked absence falls on a day that is not scheduled.",
+      "watchFor": [
+        "Scheduled days are optional and saved in this browser only. With none set, the draft has no schedule line and a quiet note says so. It is not a warning.",
+        "Late and Performance drafts never get the schedule line.",
+        "The off-schedule warning names the date and weekday. It never blocks Copy, so check the date and the days before pasting.",
+        "Export history keeps each admin's scheduled days. Backups made before this change still import."
+      ],
+      "howToSee": [
+        "Open the Writeups page, pick an admin, and check the days they work on the admin panel",
+        "Add an NCNS, tick it, and read the work schedule sentence in Discipline Details",
+        "Add an NCNS on a day that is not checked and read the amber warning",
+        "Clear the days and see the schedule sentence go away and the quiet note appear"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1119",
+      "pr": 1119,
+      "issue": 1116,
+      "tool": "writeups",
+      "title": "Writeups gets a Settings panel for wording and word lists",
+      "summary": "A Settings panel at the bottom of the Writeups page lets you change the attendance expectation, the attendance and performance consequences, the Final Notice line and the work schedule line. You can also add medical words, station phrases that should not warn and Workday Reason values, raise the sick-pattern minimum, and keep your First name or \"Admin\" choice between visits.",
+      "watchFor": [
+        "A sentence that cites HMR-057 or policy 057, holds a medical word, or drops {name} or {days} is refused with a message, and nothing is saved.",
+        "Medical words can only be added, and a station phrase cannot hold any medical or reason word, like \"doctor office\" or \"sick time\".",
+        "The attendance consequence must keep \"30 days\", and the sick-pattern minimum never goes below 2.",
+        "Unreadable saved Settings never block Export, and Reset settings puts the defaults back."
+      ],
+      "howToSee": [
+        "Open the Writeups page and open Settings at the bottom of the left column",
+        "Change the attendance consequence, press Save, and tick an incident to see it in Next Steps",
+        "Press Reset to default and see the original sentence come back",
+        "Type HMR-057 into a sentence, press Save, and read the refusal"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1118",
+      "pr": 1118,
+      "issue": 1117,
+      "tool": "people",
+      "title": "One People list, edited in the browser, used by the Time-Off Log and Address Catcher",
+      "summary": "A new People page lists your admins and staff, with a People tile on the Command Center. Add, rename or remove someone there and the Time-Off Log's Admin suggestions and Address Catcher's \"Made by\" line follow.",
+      "watchFor": [
+        "The list stays in this browser. Every tool on the same site reads it, but another device, or the hosted site at first, starts empty until you add people or use Import.",
+        "Each tool keeps its built-in list for what the People list lacks: the Time-Off Log until someone is an Admin, Address Catcher until someone has an employee ID.",
+        "Renaming an admin splits their Time-Off history, because entries are stored under the old name. The People page warns and asks you to confirm.",
+        "Mark admins as Admin, or they do not show in the Time-Off Log. A list that cannot be read is never saved over: replace it with a backup."
+      ],
+      "howToSee": [
+        "Open the Command Center and click the People tile",
+        "Add a person, mark them Admin, and save",
+        "Open the Time-Off Log and type in the Admin field: the new name is suggested",
+        "Rename or remove the person on the People page and see the suggestion change"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1120",
+      "pr": 1120,
+      "issue": 1117,
+      "tool": "writeups",
+      "title": "Writeups page seeds and suggests admins from the People list",
+      "summary": "On a new device the Writeups admin list starts from the admins on your People list. Admins you add to People later show as one-click Add buttons under Add an admin, with an Edit people link.",
+      "watchFor": [
+        "Nothing is added on its own after the first load. Click Add to bring someone in.",
+        "If the People list has no admins, the Writeups page starts from its built-in list as before.",
+        "Names already on the Writeups list keep their history. Nothing is renamed or removed."
+      ],
+      "howToSee": [
+        "Open the People page and mark a new person as Admin",
+        "Open the Writeups page and look under Add an admin",
+        "Click the Add button for that person and see them in the Who is this writeup for list"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1123",
+      "pr": 1123,
+      "issue": 1122,
+      "tool": "command-center",
+      "title": "Hosted tools show their app icon and a tab icon",
+      "summary": "The hosted Command Center now ships its app icons, so the install and home screen icons show up instead of a blank tile. Every tool tab also shows its icon in the browser tab.",
+      "watchFor": [
+        "Only the hosted site changes. The next Command Center deploy is what puts the icons online.",
+        "A phone that already installed the app may keep the old blank icon until it is added again."
+      ],
+      "howToSee": [
+        "Open the hosted Command Center in a browser",
+        "Look at the browser tab and see the station icon",
+        "Open any tool from the Command Center and see the same icon on its tab"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1125",
+      "pr": 1125,
+      "issue": 1124,
+      "tool": "people",
+      "title": "People page loads the People list from the repo and saves changes back",
+      "summary": "With the repo and a token saved once in the People page Settings, every device opens the People page with the station list from the repo. Changes you make show a Save to repo button, and saving updates the list for every device.",
+      "watchFor": [
+        "Changes are not shared until you press Save to repo. If the repo changed since the page loaded, nothing is saved and the page asks you to reload.",
+        "If this browser has changes the repo does not have, the page does not replace them. It asks you to pick the repo list or save yours.",
+        "If the repo cannot be reached or its file cannot be read, the list in this browser stays as it was and the page says what happened.",
+        "The Time-Off Log, Writeups and Address Catcher show the repo list on a device once the People page has loaded it there."
+      ],
+      "howToSee": [
+        "Open the People page and open Settings in the Repo box",
+        "Enter the repo owner, name, branch and a token, and press Save settings",
+        "See the list load and the message that says how many people came from the repo",
+        "Add a person, press Save to repo, and open the People page on another device"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1127",
+      "pr": 1127,
+      "issue": 1126,
+      "tool": "writeups",
+      "title": "Writeups measures early departures by the sort and adds a not sick kind",
+      "summary": "A sick early departure now takes clock-in, clock-out and the time the sort ended, so the page no longer asks for a scheduled end. A new Left early, not sick, entry covers leaving with no notice and can reach a Notice or Final Notice.",
+      "watchFor": [
+        "Sick early departures still go only in a Documented Discussion. The page now suggests that type when only sick departures are ticked.",
+        "An incident in a saved writeup shows a small tag and cannot change to another kind. Delete that writeup from history first if it was filed wrong.",
+        "Older sick entries keep their scheduled end wording until you edit them. Editing one asks for clock-in and Sort ended.",
+        "Changing a sick entry to not sick asks you to confirm, because it can then reach a Notice."
+      ],
+      "howToSee": [
+        "Open the Writeups page and add two sick early departures with clock-in, clock-out and Sort ended",
+        "Tick both and leave the type on Use the suggestion",
+        "See the Documented Discussion draft, then save it and see the tag on both rows"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1131",
+      "pr": 1131,
+      "issue": 1128,
+      "tool": "command-center",
+      "title": "The shared file reader can read the old Excel time off export",
+      "summary": "The hosted tools gain a reader for the old Excel format that the time off report comes in, plus the rules that turn that report into days off per person. No page uses it yet, so every tool behaves exactly as before.",
+      "watchFor": [
+        "Dropping an old format Excel file on any tool still shows the same message asking you to save it as a newer Excel file or CSV."
+      ],
+      "howToSee": [
+        "Open any tool that takes a report file",
+        "Drop an old format Excel file on it",
+        "See the same save it again message as before"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1132",
+      "pr": 1132,
+      "issue": 1129,
+      "tool": "schedule",
+      "title": "The Schedule tab becomes a planner you fill in by hand",
+      "summary": "The Schedule tab is now a planner grid that keeps a regular schedule every week until you change it. Drop the time off file and your reports are marked off on the right dates, then type or click an area into each day and the count for every area updates as you go.",
+      "watchFor": [
+        "The first time, the page asks for your employee ID so it keeps only your reports from the time off file.",
+        "Approved time off is locked. If the file is wrong, drop a newer one. Days asked off but not approved show a dashed outline and can still be filled.",
+        "Everything is saved in this browser only. Export a backup from Settings and backup now and then.",
+        "The old coverage panel, rules panel and image download are gone from this page."
+      ],
+      "howToSee": [
+        "Open the Schedule tab and type your employee ID when asked",
+        "Drop the Time Off Submitted Requests Detail file as it comes from FedEx",
+        "Click a day and type A, then watch the Cage A count under the grid go to 1",
+        "Press Screenshot view to see only the grid and the counts"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1133",
+      "pr": 1133,
+      "issue": 1130,
+      "tool": "dashboard",
+      "title": "The front page drops the coverage tile and backfill suggestions",
+      "summary": "The Command Center front page no longer shows the Coverage tile, the uncovered area rows in Needs Attention or the backfill suggestions. A plain Schedule tile now opens the planner, where you fill in areas and days off by hand.",
+      "watchFor": [
+        "Needs Attention now lists only Flags, heads ups and the counted events from today, so an empty area no longer appears there.",
+        "Anyone out today for protected sick or a scheduled absence now shows on the Attendance Today tile. They are still never counted and never named in Needs Attention.",
+        "The scheduling rules panel and the backfill bench are gone everywhere, not only from the front page."
+      ],
+      "howToSee": [
+        "Open the Command Center front page",
+        "Find the Schedule tile and read Plan areas and days off",
+        "Click it and see the planner open",
+        "Log a protected sick absence for today in Time-Off and see it listed as out today on the Attendance Today tile"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1135",
+      "pr": 1135,
+      "issue": 1134,
+      "tool": "schedule",
+      "title": "Copy and paste days, tick regular days off, and sort by clicking a heading",
+      "summary": "You can now copy a day and paste it onto several days at once, like a spreadsheet, and tick each admin's regular days off in Settings and backup. Clicking Admin sorts by name and clicking a day groups everyone by the area they hold that day.",
+      "watchFor": [
+        "Select days with Shift and the arrow keys, Shift and click, or Ctrl and click, then press Ctrl+C and Ctrl+V. Approved time off is never changed by a paste.",
+        "Typing a letter, a dash or Backspace with several days selected fills all of them. One Undo takes the whole fill or paste back.",
+        "Clear areas keeps the ticked regular days off. The arrows next to each name set My order.",
+        "Days after the last date the time off file covers are marked past file, so an empty day there does not mean nobody is off."
+      ],
+      "howToSee": [
+        "Type A on Monday for one admin, press Ctrl+C, select Monday to Friday for another admin and press Ctrl+V",
+        "Open Settings and backup and tick Saturday and Sunday for one admin",
+        "Click the Admin heading, then click a day heading, then click it again",
+        "Press the Keys button above the grid to see every shortcut"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1137",
+      "pr": 1137,
+      "issue": 1136,
+      "tool": "schedule",
+      "title": "Mark vacation by hand and hide an asked off request",
+      "summary": "You can now mark any day as vacation yourself, and hide one asked off request so the day looks like any other. Neither one approves anything in the time off file.",
+      "watchFor": [
+        "Press V on a day or on selected days to mark vacation, and V again to take it off. Backspace on one vacation day removes it too.",
+        "Press H on a day with an asked off request to hide it, and H again to show it. A line above the grid counts what you have hidden and has a Show them button.",
+        "Vacation you set yourself counts as off. Clear areas, the Clear brush and Backspace over several days all skip it, and typing over it says to press V first.",
+        "Right click a day, or press Enter on it, for a small menu. Approved time off from the file still wins and cannot be changed."
+      ],
+      "howToSee": [
+        "Click a day with an asked off request and press V, then press Ctrl+Z",
+        "Click the same day and press H, then type A and watch the Cage A count go up by one",
+        "Press Enter on an asked off day to open the menu, then press Escape",
+        "Pick the VAC color above the grid and drag across a few days"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1138",
+      "pr": 1138,
+      "issue": 1076,
+      "alsoCloses": [
+        985
+      ],
+      "tool": "ibno-coder",
+      "title": "Misloads tab for packages with a ZIP that is not on the CSP sheet",
+      "summary": "A package addressed to a ZIP that is not on the CSP sheet now leaves Needs Manual Review and shows in a new Misloads tab in Set aside. The progress bar total also stops changing when you press Show all.",
+      "watchFor": [
+        "This works on the Post Sort report and on the full report. The same package is listed once, wherever it came from.",
+        "The tab hides itself when there are no misloads. Apply 65 comes in the next note.",
+        "A ZIP typed wrong, like 95027 on a Phoenix address, shows here too. Read the city on the row before sending it back.",
+        "A package with no ZIP at all stays in Needs Manual Review."
+      ],
+      "howToSee": [
+        "Load today's Post Sort report",
+        "Open Set aside and click Misloads",
+        "Confirm none of those packages is in Needs Manual Review, even after Show all",
+        "Press Show all and watch the progress bar total stay the same"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1139",
+      "pr": 1139,
+      "issue": 1079,
+      "alsoCloses": [
+        1078,
+        1080,
+        1081,
+        1043
+      ],
+      "tool": "ibno-coder",
+      "title": "Code misloads 65 from the Misloads tab, one at a time or all at once",
+      "summary": "Each misload in the Misloads tab now shows its address, ZIP with city and state, work area and service, and has an Apply 65 button. Apply 65 to all and Copy all sit above the list.",
+      "watchFor": [
+        "A coded misload stays dimmed with Undo until you drop the report again or reload. Then nothing stays coded. The tab number counts only misloads not coded yet.",
+        "An Express row says only that the ZIP is not on the CSP sheet. That sheet may not cover Express, so check it before sending it back.",
+        "Apply 65 to all leaves rows you already coded alone, and a line under the buttons lets you undo that one click.",
+        "In Browse Report, the quick-code button on a misload row now says 65 and codes it the same way, so the row stays in the Misloads tab."
+      ],
+      "howToSee": [
+        "Load today's Post Sort report",
+        "Open Set aside and click Misloads",
+        "Click Apply 65 on one row and watch it dim and the number drop",
+        "Click Apply 65 to all, then Copy all"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1140",
+      "pr": 1140,
+      "issue": 1077,
+      "alsoCloses": [
+        1082
+      ],
+      "tool": "ibno-coder",
+      "title": "Misloads now work with the full report, and 85260 is no longer coded 65 on its own",
+      "summary": "A package for a ZIP that is not on the CSP sheet now leaves Needs Manual Review and shows in the Misloads tab with the full report loaded too, the same as with the Post Sort report. The tool no longer codes 65 on 85260 by itself, so 85260 is listed in Misloads like any other ZIP that is not ours.",
+      "watchFor": [
+        "A package with an off sheet ZIP on an area the report does not flag is still left out of every list, as before.",
+        "ZIPs the station delivers itself, such as 85327, stay in Needs Manual Review.",
+        "Check Ready to Enter after loading the full report. Nothing there should carry a 65 that you did not enter yourself.",
+        "A mistyped ZIP, like 95027 on a Phoenix address, also lands in Misloads. Read the city on the row first."
+      ],
+      "howToSee": [
+        "Load today's full Inbound and Van Scans report",
+        "Open Set aside and click Misloads",
+        "Confirm those packages are not in Needs Manual Review or Other work areas",
+        "Check the Needs Manual Review count and the progress total leave them out",
+        "Look for an 85260 package and confirm it is listed in Misloads with no code on it"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1144",
+      "pr": 1144,
+      "issue": 1143,
+      "tool": "ibno-coder",
+      "title": "Packages with ZIP 42085 are dropped from every work list",
+      "summary": "ZIP 42085 is a glitch in the FedEx report, not a real address. A package with that ZIP no longer shows in Needs Manual Review, Ready to Enter or Misloads, and no count includes it, on both the full report and the Post Sort report.",
+      "watchFor": [
+        "Browse Report still lists these packages, because it shows the raw file, but it offers no quick code button for them.",
+        "A package with ZIP 42085 that you parked, filed as 503 or sent to Station earlier stays where you put it, even when a new report shows it with ZIP 42085.",
+        "A real ZIP like 85042 is not affected, only 42085 itself."
+      ],
+      "howToSee": [
+        "Load today's report",
+        "Look up the tracking number of any package whose ZIP reads 42085",
+        "Confirm it is not in Needs Manual Review, Ready to Enter or Misloads",
+        "Open Browse Report, find it, and confirm it has no quick code button"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1145",
+      "pr": 1145,
+      "issue": null,
+      "tool": "schedule",
+      "title": "Floater, ITQA and Belt Walkers areas",
+      "summary": "The planner has three new areas: Floater, ITQA and Belt Walkers. Press F, I or W on a day to set one, and each has its own color and count row.",
+      "watchFor": [
+        "Belt Walkers is W, not B, because B is already Cage B.",
+        "The new count rows sit under Overgoods."
+      ],
+      "howToSee": [
+        "Click a day and press F, I or W",
+        "Watch the Floater, ITQA or Belt Walkers count go up by one"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1146",
+      "pr": 1146,
+      "issue": null,
+      "tool": "ssm",
+      "title": "SSM Finder shows who owes a safety meeting and is here",
+      "summary": "A new SSM page on the dashboard. Drop the No Attendance list and a fresh On Premise pull to see who still owes a Structured Safety Meeting and is clocked in now, by belt, with their phone number.",
+      "watchFor": [
+        "On Premise clears itself at the end of the day, so drop a fresh pull each sort.",
+        "Drop the SSM list before On Premise, or the page asks for it first."
+      ],
+      "howToSee": [
+        "Open the SSM tile on the dashboard",
+        "Drop Employees with No Attendance, then On Premise",
+        "Read who is here under each belt"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1147",
+      "pr": 1147,
+      "issue": null,
+      "tool": "ssm",
+      "title": "Print the SSM list and take it on the floor",
+      "summary": "Print list on the SSM page prints the people here now by area, with a box to check off. Phone numbers are gone from the page.",
+      "watchFor": [
+        "The printout only has people clocked in on the last On Premise pull.",
+        "Drop both reports at once, anywhere on the page."
+      ],
+      "howToSee": [
+        "Open the SSM tile on the dashboard",
+        "Drop Employees with No Attendance, then On Premise",
+        "Press Print list"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1148",
+      "pr": 1148,
+      "issue": null,
+      "tool": "ssm",
+      "title": "The SSM page reads the On Premise CSV",
+      "summary": "On Premise now loads as a CSV or as Excel. A pull with nobody from the SSM list is refused, so it cannot read as nobody here.",
+      "watchFor": [
+        "Pull On Premise for all employees, not one selected person."
+      ],
+      "howToSee": [
+        "Open the SSM tile on the dashboard",
+        "Drop Employees with No Attendance, then the On Premise CSV"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1149",
+      "pr": 1149,
+      "issue": null,
+      "tool": "schedule",
+      "title": "Copy a phone-sized picture of the schedule",
+      "summary": "Copy picture on the Schedule page makes a picture that reads on a phone without zooming. Click it, then paste into a text or email.",
+      "watchFor": [
+        "Two weeks stack in one picture, one above the other.",
+        "Days you have not filled in are blank, and the page tells you how many."
+      ],
+      "howToSee": [
+        "Open the Schedule tile on the dashboard",
+        "Press Copy picture",
+        "Paste into a text or email"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1150",
+      "pr": 1150,
+      "issue": null,
+      "tool": "schedule",
+      "title": "The copied schedule picture fits an email",
+      "summary": "Copy picture now pastes at a normal size in an email, so there is nothing to resize. Two weeks of sixteen people still fit a phone.",
+      "watchFor": [
+        "Save picture gives a larger, sharper file than Copy picture."
+      ],
+      "howToSee": [
+        "Press Copy picture on the Schedule page",
+        "Paste into an email"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1152",
+      "pr": 1152,
+      "issue": 1151,
+      "tool": "ibno-coder",
+      "title": "Find packages by field and see work-area counts",
+      "summary": "Choose a search field in either review queue. Browse Report now combines area, ZIP, scanner, belt, trailer and delivery outcome filters, with counts for the rows in view.",
+      "watchFor": [
+        "Changing the queue keeps the Goes To entry with its package."
+      ],
+      "howToSee": [
+        "Load the Post Sort workbook and open Work area breakdown in Manual Review.",
+        "Load an Inbound and Van Scans report, open Browse Report, and choose a ZIP and belt."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1154",
+      "pr": 1154,
+      "issue": 1153,
+      "tool": "ibno-coder",
+      "title": "A new desk layout for intake and coding",
+      "summary": "Report intake has an illustrated opening screen. The working desk groups tools in a navigation rail, shows queue totals together, and gives the active package a clearer place in Work mode.",
+      "watchFor": [
+        "At smaller widths, open Desk tools from the header."
+      ],
+      "howToSee": [
+        "Open the coder at the beginning of a sort.",
+        "Load a report, open Work area breakdown, and review the active package in Work mode."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1156",
+      "pr": 1156,
+      "issue": 1155,
+      "tool": "ibno-coder",
+      "title": "Package cards and a deeper working desk",
+      "summary": "Choose Table or Cards to review packages, then use Save & next in Work mode to move through the queue. Open a package or barcode to see its tracking number and report source.",
+      "watchFor": [
+        "Table is the default. Switching views keeps the same rows and saves your layout choice on this device."
+      ],
+      "howToSee": [
+        "Load a report, open Needs Manual Review, and choose Cards.",
+        "Expand a package or open its barcode. In Work mode, enter its Goes To area and choose Save & next."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1158",
+      "pr": 1158,
+      "issue": 1157,
+      "tool": "ibno-coder",
+      "title": "More room for the desktop report",
+      "summary": "Ready to Enter and Repeat Packages now fill the report width. Use Hide desk tools in the header for more room, and Show desk tools to bring the sidebar back.",
+      "watchFor": [
+        "The desktop remembers your sidebar choice."
+      ],
+      "howToSee": [
+        "Load a report and open Ready to Enter or Repeat Packages.",
+        "On a wide screen, choose Hide desk tools."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1160",
+      "pr": 1160,
+      "issue": 1159,
+      "tool": "ibno-coder",
+      "title": "Scan-aware entry and Express tracking lists",
+      "summary": "Ready to Enter separates packages with a van or delivery scan and lets you copy just the Express tracking numbers for EMS. Scanner activity shows package counts by scanner and sort day.",
+      "watchFor": [
+        "Code and service filters work together. The EMS button says whether it will copy checked or shown Express packages.",
+        "Double-click a package row or use its arrow for details. Select a data column heading to sort."
+      ],
+      "howToSee": [
+        "Open Ready to Enter, choose Express and a code, and check the EMS count.",
+        "Open Scanner activity in Desk tools and choose a period."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1162",
+      "pr": 1162,
+      "issue": 1161,
+      "tool": "ibno-coder",
+      "title": "Set aside uses the full desktop workspace",
+      "summary": "All six Set aside queues fill the available desk width. Counts, tab descriptions and bulk actions line up as you switch queues or close Desk tools.",
+      "watchFor": [
+        "Wide Work area assigned rows scroll inside the queue."
+      ],
+      "howToSee": [
+        "Open Set aside and switch between populated tabs.",
+        "Collapse Desk tools to give the package columns more room."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1164",
+      "pr": 1164,
+      "issue": 1163,
+      "tool": "ibno-coder",
+      "title": "Keep your place while copying and reviewing packages",
+      "summary": "Details opens a full-width package record and keeps the row in place. Ready to Enter hides truck scans and deliveries by default, with controls to include or filter them.",
+      "watchFor": [
+        "You can still double-click a data cell to open the package. Tracking and address copy targets are separate from Details.",
+        "Only packages needing entry go into an entry export, even in the combined view. Dark mode uses matching queue colors and the intake parcel artwork."
+      ],
+      "howToSee": [
+        "Open a populated queue in dark mode and click Details.",
+        "In Work mode, click Street on a visible row and continue from the same spot.",
+        "In Ready to Enter, choose Include scanned or select a scan type."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1166",
+      "pr": 1166,
+      "issue": 1165,
+      "tool": "ibno-coder",
+      "title": "Scan or paste a batch and apply a code to checked packages",
+      "summary": "In Needs Manual Review and Other work areas, scan or paste package IDs, select the matching rows, and apply a chosen code such as 65. Ready to Enter also supports batch lookup and Shift-click range selection.",
+      "watchFor": [
+        "The list summary counts unique tracking numbers and distinguishes hidden matches from numbers missing from Ready.",
+        "Scanned packages remain available for inspection and stay out of entry copies."
+      ],
+      "howToSee": [
+        "Click the purple scan list button in a review queue. Scan each tracking number and press Enter, then click Select only shown.",
+        "Type 65 beside the checked-row actions, review the eligible count and confirm.",
+        "Open Ready to Enter and paste a column of tracking numbers into Find packages.",
+        "Click a checkbox, then hold Shift and click another checkbox in the same queue."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1168",
+      "pr": 1168,
+      "issue": 1167,
+      "tool": "ibno-coder",
+      "title": "Open the scan list from either review toolbar",
+      "summary": "A purple button beside package search opens the scan list and places the cursor there for the next barcode.",
+      "watchFor": [
+        "The count beside Select only shown follows the visible rows."
+      ],
+      "howToSee": [
+        "Load a report and open Needs Manual Review or Other work areas.",
+        "Click the purple scan list button beside the search field."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1170",
+      "pr": 1170,
+      "issue": 1169,
+      "tool": "ibno-coder",
+      "title": "See who scanned a package inbound",
+      "summary": "The scan time now shows the inbound scanner underneath it. Ready to Enter keeps later van and delivery activity on a separate line.",
+      "watchFor": [
+        "When a report gives a time without a name, the row says scanner unreported."
+      ],
+      "howToSee": [
+        "Load an inbound report and open Needs Manual Review.",
+        "Look under the scan time for the name recorded on the inbound scan."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1172",
+      "pr": 1172,
+      "issue": 1171,
+      "tool": "ibno-coder",
+      "title": "Track admin workload in flagged areas and 503",
+      "summary": "Statistics opens to assignments touching flagged work areas or 503. Choose your admins, compare packages worked by each person, and open the counts for tracking numbers.",
+      "watchFor": [
+        "An inbound scan records who scanned the package. The assignment report names who assigned the area.",
+        "Ready now counts the loaded queue. Historical scan counts come from records available on this device."
+      ],
+      "howToSee": [
+        "Click Statistics, import a Manual Assignment Detail report, and choose your admins.",
+        "Rank by Routed out or by work into or out of 999 and 503.",
+        "In Scan activity by person, click a count to see its tracking numbers and scan evidence.",
+        "In Ready to Enter, click Stats by inbound scanner and choose a code or a category to see the counts and tracking numbers."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1174",
+      "pr": 1174,
+      "issue": 1173,
+      "tool": "ibno-coder",
+      "title": "Copy Express 59 tracking numbers for EMS",
+      "summary": "The EMS button in Ready to Enter now copies only Express packages with current code 59. Each tracking number goes on its own line.",
+      "watchFor": [
+        "When you check rows, the EMS count shows how many of those packages qualify."
+      ],
+      "howToSee": [
+        "Open Ready to Enter with a mix of Express and Ground packages.",
+        "Click Copy Express 59s for EMS and paste the list into your entry."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1176",
+      "pr": 1176,
+      "issue": 1175,
+      "tool": "ibno-coder",
+      "title": "Count coder assignments and review possible misloads with their scan codes",
+      "summary": "Admin workload opens on assignments made in the coder. Misloads shows destination and contractor discrepancies beside the package status from the report.",
+      "watchFor": [
+        "An area typed by an admin can count as flagged work when the package started in a flagged area and was assigned to an ordinary route.",
+        "Open a misload to review its evidence before applying code 65.",
+        "The coder excludes a wrong-barcode report row when the address line consists only of “, KY”. Packages with a real Kentucky address stay visible."
+      ],
+      "howToSee": [
+        "Open Statistics and check the coder assignments for the loaded day.",
+        "Open Misloads under Set aside. Compare the package ZIP, contractor and reported status."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1177",
+      "pr": 1177,
+      "issue": null,
+      "tool": "ibno-coder",
+      "title": "Hide fake Kentucky rows, keep flagged areas out of Misloads, add Where to Misloads",
+      "summary": "Packages the report fills with a blank street and city in Kentucky no longer show anywhere in the coder. Misloads no longer lists flagged work areas, and each row shows where the package was visioned.",
+      "watchFor": [
+        "A package with a real Kentucky street or city still shows, such as Lost Creek.",
+        "A flagged work area package with an off sheet ZIP is no longer in Misloads, so look for it in your flagged work flow.",
+        "Where reads the report scan location, such as 559-6006, and falls back to the work area."
+      ],
+      "howToSee": [
+        "Load the full detail export and open Misloads under Set aside.",
+        "Click an address to copy it and click the barcode chip to scan the package."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1178",
+      "pr": 1178,
+      "issue": null,
+      "tool": "ibno-coder",
+      "title": "Hide Statistics, EMS copy and inbound scanner names on admin devices",
+      "summary": "Statistics, Scanner activity, Copy Express 59s for EMS and the inbound scanner name under the scan time now show only on the supervisor's device. Admin devices no longer see them.",
+      "watchFor": [
+        "On a device named Tyler everything looks as before.",
+        "Renaming a device in Settings shows or hides these controls at once."
+      ],
+      "howToSee": [
+        "Open Settings and name the device Cage PC: the Statistics button and the scanner name under each scan time are gone.",
+        "Rename it to Tyler and they return."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1179",
+      "pr": 1179,
+      "issue": null,
+      "tool": "ibno-coder",
+      "title": "Missorts tab for the supervisor, with a Van Line upload and a Sent tracker",
+      "summary": "A new Missorts tab on the supervisor's device lists packages whose ZIP belongs to one contractor while the work area belongs to another. Tick the ones to hand out, copy them for Teams, and later report drops show which were fixed.",
+      "watchFor": [
+        "Only a device named Tyler sees the tab. The Van Line Sort Review goes on the normal report box and never replaces the report you have loaded.",
+        "The Van Line file feeds only the Missorts tab. It never changes what the Misloads tab lists.",
+        "The Show box picks Missorts, Loading errors, Split ZIPs or Already coded. Only Missorts counts in the tab badge.",
+        "Tick rows to get Apply code and Copy for Teams. Click a state chip in the Sent line to mark a package done or reopen it."
+      ],
+      "howToSee": [
+        "Name the device Tyler in Settings and drop today's Van Line Sort Review on the report box",
+        "Load the full report and open the Missorts tab",
+        "Tick two rows, type 33 in Code and press Apply code, then Undo one",
+        "Tick two rows and press Copy for Teams, then open the Sent line"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1183",
+      "pr": 1183,
+      "issue": null,
+      "tool": "ibno-coder",
+      "title": "Coding happens on the press with an Undo, and the Van Line file drops in mid-shift",
+      "summary": "Apply code no longer asks whether you are sure: a press codes at once, and an Apply on several rows leaves a Coded line with an Undo for that whole batch. The Van Line Sort Review can now go in through Load Post Sort report or be dropped anywhere on the page, and Missorts rows open the package details.",
+      "watchFor": [
+        "Clear resolved, Clear search data and removing assignment reports still ask first. Nothing that codes a package asks any more.",
+        "The Coded line and its Undo go away on the next Apply, on a new report drop, or once one of those rows is undone on its own.",
+        "Only the Van Line Sort Review is read from a drop on the page. Any other file dropped there is ignored and the loaded report stays.",
+        "On a device not named as a supervisor the Van Line file is still turned away and nothing is saved. Package details also hide the inbound scanner name there."
+      ],
+      "howToSee": [
+        "Load the full report, tick three rows in Needs Manual Review, type 33 and press Apply code",
+        "Press Undo on the Coded line and check the rows and Manually Resolved are back as before",
+        "On the supervisor device drop the Van Line Sort Review on the page and check the Missorts note",
+        "Double click a Missorts row to open its details"
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
+    },
+    {
+      "id": "pr-1182",
+      "pr": 1182,
+      "issue": 1181,
+      "tool": "ibno-coder",
+      "title": "Switch queues while keeping your place in Manual Review",
+      "summary": "Set aside has its own card, and the Reports menu in the desk header holds Post Sort upload, barcode lookup and Clear early. Manual Review keeps its full rows, provider groups and sort choices.",
+      "watchFor": [
+        "A bucket’s Apply button appears when a checked package is eligible for that code.",
+        "Each work queue has its own illustration on desktop.",
+        "After a Post Sort refresh, copy the flagged-area tracking numbers from the desk header."
+      ],
+      "howToSee": [
+        "Load an inbound report and sort Needs Manual Review by Service provider.",
+        "In Work mode, enter a Goes To area and press Enter to copy the next street.",
+        "Open Set aside, then return to Manual Review to resume at the same package."
+      ],
+      "mergedAt": null,
+      "commit": null,
+      "shippedAt": null
     }
   ],
   "queueIssue": 1025
